@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotizador</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 20px; background: #f5f5f5; }
+    h1 { color: #333; }
+    input { margin: 10px; padding: 10px; font-size: 18px; width: 80%; max-width: 250px; }
+    button { padding: 12px 20px; font-size: 18px; margin-top: 15px; background: #007BFF; color: white; border: none; border-radius: 8px; }
+    button:hover { background: #0056b3; }
+    .resultado { margin-top: 20px; font-size: 20px; background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+    .precio { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <h1>📲 Cotizador</h1>
+  <input type="number" id="precioRojo" placeholder="Precio rojo (MXN)">
+  <br>
+  <input type="number" id="precioNegro" placeholder="Precio negro (MXN)">
+  <br>
+  <button onclick="calcular()">Calcular</button>
+
+  <div id="resultados" class="resultado" style="display:none;"></div>
+
+  <script>
+    function calcular() {
+      let rojo = parseFloat(document.getElementById("precioRojo").value);
+      let negro = parseFloat(document.getElementById("precioNegro").value);
+
+      if (isNaN(rojo) || isNaN(negro)) {
+        alert("Por favor ingresa ambos precios.");
+        return;
+      }
+
+      let costo = (rojo * 0.41) + 3.50;
+
+      let particular = (negro * 0.45) + 3.50;
+      let utilidadParticular = (particular - costo).toFixed(2);
+
+      let mayoreoNegro = (negro * 0.38) + 3.50;
+      let utilidadMayoreoNegro = (mayoreoNegro - costo).toFixed(2);
+
+      let mayoreoRojo = (rojo * 0.55) + 3.50;
+      let utilidadMayoreoRojo = (mayoreoRojo - costo).toFixed(2);
+
+      let html = `
+        <div class="precio">💰 <b>Precio Particular:</b> Q${particular.toFixed(2)} → Utilidad: Q${utilidadParticular}</div>
+        <div class="precio">🛒 <b>Precio Mayoreo Negro:</b> Q${mayoreoNegro.toFixed(2)} → Utilidad: Q${utilidadMayoreoNegro}</div>
+        <div class="precio">📦 <b>Precio Mayoreo Rojo:</b> Q${mayoreoRojo.toFixed(2)} → Utilidad: Q${utilidadMayoreoRojo}</div>
+        <hr>
+        <div><b>Costo real:</b> Q${costo.toFixed(2)}</div>
+      `;
+
+      document.getElementById("resultados").innerHTML = html;
+      document.getElementById("resultados").style.display = "block";
+    }
+  </script>
+</body>
+</html>
